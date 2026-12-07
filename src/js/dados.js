@@ -1,0 +1,405 @@
+const CLUBES = [
+  {
+    sigla: "GRE",
+    nome: "Grêmio",
+    cidade: "Porto Alegre",
+    estadio: "Arena do Grêmio",
+    regiao: "Capital",
+    posicao: 3,
+    pontos: 13,
+  },
+  {
+    sigla: "INT",
+    nome: "Internacional",
+    cidade: "Porto Alegre",
+    estadio: "Beira-Rio",
+    regiao: "Capital",
+    posicao: 1,
+    pontos: 16,
+  },
+  {
+    sigla: "JUV",
+    nome: "Juventude",
+    cidade: "Caxias do Sul",
+    estadio: "Alfredo Jaconi",
+    regiao: "Serra",
+    posicao: 2,
+    pontos: 15,
+  },
+  {
+    sigla: "CAX",
+    nome: "Caxias",
+    cidade: "Caxias do Sul",
+    estadio: "Centenário",
+    regiao: "Serra",
+    posicao: 5,
+    pontos: 10,
+  },
+  {
+    sigla: "BPE",
+    nome: "Brasil de Pelotas",
+    cidade: "Pelotas",
+    estadio: "Bento Freitas",
+    regiao: "Interior",
+    posicao: 8,
+    pontos: 7,
+  },
+  {
+    sigla: "GUA",
+    nome: "Guarany de Bagé",
+    cidade: "Bagé",
+    estadio: "Estrela D'Alva",
+    regiao: "Interior",
+    posicao: 9,
+    pontos: 6,
+  },
+  {
+    sigla: "PAS",
+    nome: "Passo Fundo",
+    cidade: "Passo Fundo",
+    estadio: "Vermelhão da Serra",
+    regiao: "Interior",
+    posicao: 11,
+    pontos: 4,
+  },
+  {
+    sigla: "MON",
+    nome: "Monsoon",
+    cidade: "Porto Alegre",
+    estadio: "Estádio Monsoon",
+    regiao: "Capital",
+    posicao: 12,
+    pontos: 3,
+  },
+  {
+    sigla: "SJO",
+    nome: "São José",
+    cidade: "Porto Alegre",
+    estadio: "Passo d'Areia",
+    regiao: "Capital",
+    posicao: 4,
+    pontos: 12,
+  },
+  {
+    sigla: "YPI",
+    nome: "Ypiranga",
+    cidade: "Erechim",
+    estadio: "Colosso da Lagoa",
+    regiao: "Interior",
+    posicao: 6,
+    pontos: 9,
+  },
+  {
+    sigla: "NHA",
+    nome: "Novo Hamburgo",
+    cidade: "Novo Hamburgo",
+    estadio: "Estádio do Vale",
+    regiao: "Interior",
+    posicao: 7,
+    pontos: 8,
+  },
+  {
+    sigla: "SLU",
+    nome: "São Luiz",
+    cidade: "Ijuí",
+    estadio: "19 de Outubro",
+    regiao: "Interior",
+    posicao: 10,
+    pontos: 5,
+  },
+];
+
+const CLASSIFICACAO = [
+  {
+    posicao: 1,
+    nome: "Internacional",
+    sigla: "INT",
+    pontos: 16,
+    jogos: 7,
+    vitorias: 5,
+    empates: 1,
+    derrotas: 1,
+    saldo: 9,
+    classificacao: 96,
+  },
+  {
+    posicao: 2,
+    nome: "Juventude",
+    sigla: "JUV",
+    pontos: 15,
+    jogos: 7,
+    vitorias: 4,
+    empates: 3,
+    derrotas: 0,
+    saldo: 5,
+    classificacao: 90,
+  },
+  {
+    posicao: 3,
+    nome: "Grêmio",
+    sigla: "GRE",
+    pontos: 13,
+    jogos: 7,
+    vitorias: 4,
+    empates: 1,
+    derrotas: 2,
+    saldo: 6,
+    classificacao: 82,
+  },
+  {
+    posicao: 4,
+    nome: "São José",
+    sigla: "SJO",
+    pontos: 12,
+    jogos: 7,
+    vitorias: 3,
+    empates: 3,
+    derrotas: 1,
+    saldo: 2,
+    classificacao: 51,
+  },
+  {
+    posicao: 5,
+    nome: "Caxias",
+    sigla: "CAX",
+    pontos: 10,
+    jogos: 7,
+    vitorias: 3,
+    empates: 1,
+    derrotas: 3,
+    saldo: 1,
+    classificacao: 38,
+  },
+  {
+    posicao: 6,
+    nome: "Ypiranga",
+    sigla: "YPI",
+    pontos: 9,
+    jogos: 7,
+    vitorias: 2,
+    empates: 3,
+    derrotas: 2,
+    saldo: 0,
+    classificacao: 28,
+  },
+  {
+    posicao: 7,
+    nome: "Novo Hamburgo",
+    sigla: "NHA",
+    pontos: 8,
+    jogos: 7,
+    vitorias: 2,
+    empates: 2,
+    derrotas: 3,
+    saldo: -1,
+    classificacao: 17,
+  },
+  {
+    posicao: 8,
+    nome: "Brasil de Pelotas",
+    sigla: "BPE",
+    pontos: 7,
+    jogos: 7,
+    vitorias: 2,
+    empates: 1,
+    derrotas: 4,
+    saldo: -3,
+    classificacao: 9,
+  },
+  {
+    posicao: 9,
+    nome: "Guarany de Bagé",
+    sigla: "GUA",
+    pontos: 6,
+    jogos: 7,
+    vitorias: 1,
+    empates: 3,
+    derrotas: 3,
+    saldo: -4,
+    classificacao: 4,
+  },
+  {
+    posicao: 10,
+    nome: "São Luiz",
+    sigla: "SLU",
+    pontos: 5,
+    jogos: 7,
+    vitorias: 1,
+    empates: 2,
+    derrotas: 4,
+    saldo: -6,
+    classificacao: 2,
+  },
+  {
+    posicao: 11,
+    nome: "Passo Fundo",
+    sigla: "PAS",
+    pontos: 4,
+    jogos: 7,
+    vitorias: 1,
+    empates: 1,
+    derrotas: 5,
+    saldo: -9,
+    classificacao: 1,
+  },
+  {
+    posicao: 12,
+    nome: "Monsoon",
+    sigla: "MON",
+    pontos: 3,
+    jogos: 7,
+    vitorias: 0,
+    empates: 3,
+    derrotas: 4,
+    saldo: -10,
+    classificacao: 0,
+  },
+];
+
+const VARIACOES_CLASSIFICACAO = {
+  INT: 0,
+  JUV: 1,
+  GRE: 2,
+  SJO: -1,
+  CAX: 1,
+  YPI: -2,
+  NHA: 1,
+  BPE: -1,
+  GUA: 0,
+  SLU: 1,
+  PAS: -1,
+  MON: 0,
+};
+
+CLASSIFICACAO.forEach(function (linha) {
+  linha.variacao = VARIACOES_CLASSIFICACAO[linha.sigla] || 0;
+});
+
+const JOGADORES_DESTAQUE = [
+  { nome: "Jogador 1", posicao: "Atacante", numero: "4 gols" },
+  { nome: "Jogador 2", posicao: "Meia", numero: "3 assist." },
+];
+
+const RODADAS = [
+  {
+    numero: 5,
+    tipo: "resultados",
+    jogos: [
+      { mandante: "Internacional", golsMandante: 1, golsVisitante: 0, visitante: "Caxias" },
+      { mandante: "Juventude", golsMandante: 2, golsVisitante: 2, visitante: "São José" },
+      { mandante: "Grêmio", golsMandante: 1, golsVisitante: 0, visitante: "Novo Hamburgo" },
+      { mandante: "Ypiranga", golsMandante: 2, golsVisitante: 1, visitante: "Brasil de Pelotas" },
+      { mandante: "Guarany de Bagé", golsMandante: 1, golsVisitante: 1, visitante: "Passo Fundo" },
+      { mandante: "Monsoon", golsMandante: 0, golsVisitante: 2, visitante: "São Luiz" },
+    ],
+    folga: null,
+  },
+  {
+    numero: 6,
+    tipo: "resultados",
+    jogos: [
+      { mandante: "Grêmio", golsMandante: 0, golsVisitante: 1, visitante: "São José" },
+      { mandante: "Internacional", golsMandante: 2, golsVisitante: 2, visitante: "Caxias" },
+      { mandante: "Brasil de Pelotas", golsMandante: 1, golsVisitante: 1, visitante: "Juventude" },
+      { mandante: "Guarany de Bagé", golsMandante: 0, golsVisitante: 2, visitante: "São Luiz" },
+      { mandante: "Novo Hamburgo", golsMandante: 1, golsVisitante: 1, visitante: "Ypiranga" },
+      { mandante: "Passo Fundo", golsMandante: 0, golsVisitante: 1, visitante: "Monsoon" },
+    ],
+    folga: null,
+  },
+  {
+    numero: 7,
+    tipo: "resultados",
+    jogos: [
+      { mandante: "Grêmio", golsMandante: 2, golsVisitante: 0, visitante: "Juventude" },
+      { mandante: "Internacional", golsMandante: 3, golsVisitante: 1, visitante: "Monsoon" },
+      { mandante: "Caxias", golsMandante: 1, golsVisitante: 1, visitante: "São José" },
+      { mandante: "Ypiranga", golsMandante: 0, golsVisitante: 0, visitante: "Brasil de Pelotas" },
+      { mandante: "Guarany de Bagé", golsMandante: 1, golsVisitante: 2, visitante: "Novo Hamburgo" },
+      { mandante: "Passo Fundo", golsMandante: 0, golsVisitante: 2, visitante: "São Luiz" },
+    ],
+    folga: null,
+  },
+  {
+    numero: 8,
+    tipo: "proximos",
+    jogos: [
+      { mandante: "Grêmio", visitante: "Caxias", horario: "Dom 16h" },
+      { mandante: "Internacional", visitante: "Juventude", horario: "Dom 18h" },
+      { mandante: "São José", visitante: "Brasil de Pelotas", horario: "Seg 20h" },
+      { mandante: "Ypiranga", visitante: "Novo Hamburgo", horario: "Seg 20h" },
+      { mandante: "Guarany de Bagé", visitante: "Passo Fundo", horario: "Dom 11h" },
+      { mandante: "Monsoon", visitante: "São Luiz", horario: "Seg 20h" },
+    ],
+    folga: null,
+  },
+  {
+    numero: 9,
+    tipo: "proximos",
+    jogos: [
+      { mandante: "Ypiranga", visitante: "Grêmio", horario: "Dom 16h" },
+      { mandante: "Internacional", visitante: "Caxias", horario: "Dom 18h" },
+      { mandante: "Juventude", visitante: "São José", horario: "Seg 20h" },
+      { mandante: "Novo Hamburgo", visitante: "Brasil de Pelotas", horario: "Seg 20h" },
+      { mandante: "Guarany de Bagé", visitante: "Monsoon", horario: "Dom 11h" },
+      { mandante: "Passo Fundo", visitante: "São Luiz", horario: "Dom 16h" },
+    ],
+    folga: null,
+  },
+];
+
+const ADVERSARIOS_R10 = {
+  GRE: "MON",
+  INT: "SLU",
+  JUV: "GUA",
+  CAX: "PAS",
+  BPE: "NHA",
+  GUA: "JUV",
+  PAS: "CAX",
+  MON: "GRE",
+  SJO: "YPI",
+  YPI: "SJO",
+  NHA: "BPE",
+  SLU: "INT",
+};
+
+const CENARIOS_SIMULADOR = {
+  vencer: {
+    rotulo: "Vencer tudo",
+    classificacao: 99,
+    rebaixamento: 1,
+  },
+  empatar: {
+    rotulo: "Empatar tudo",
+    classificacao: 82,
+    rebaixamento: 3,
+  },
+  perder: {
+    rotulo: "Perder tudo",
+    classificacao: 45,
+    rebaixamento: 8,
+  },
+  personalizado: {
+    rotulo: "Personalizado",
+    classificacao: 57,
+    rebaixamento: 6,
+  },
+};
+
+function buscarClube(sigla) {
+  return CLUBES.find(function (clube) {
+    return clube.sigla === sigla;
+  });
+}
+
+function buscarClassificacao(sigla) {
+  return CLASSIFICACAO.find(function (linha) {
+    return linha.sigla === sigla;
+  });
+}
+
+function buscarRodada(numero) {
+  return RODADAS.find(function (rodada) {
+    return rodada.numero === numero;
+  });
+}
